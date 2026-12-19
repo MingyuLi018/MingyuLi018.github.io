@@ -1,0 +1,35 @@
+{% assign zh = false %}
+{% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
+<nav class="projects-tabs" id="projectsTabs" role="tablist">
+  <a class="active" id="research-tab" href="#research" role="tab" aria-controls="research" aria-selected="true">
+    {% if zh %}项目{% else %}Projects{% endif %}
+    <span>{{ site.projects.size }}</span>
+  </a>
+  <a id="competitions-tab" href="#competitions" role="tab" aria-controls="competitions" aria-selected="false">
+    {% if zh %}竞赛图集{% else %}Competitions{% endif %}
+    <span>{{ site.data.competitions.size }}</span>
+  </a>
+</nav>
+<div class="tab-content" id="projectsTabContent">
+  <div class="tab-pane show active" id="research" role="tabpanel" aria-labelledby="research-tab">
+    <div class="projects">
+      {% assign categorized = site.projects | sort: 'importance' | group_by: 'category' %}
+      {% for category in categorized %}
+        <h2 class="category" id="category-{{ category.name }}">
+          {% if zh -%}
+            {%- if category.name == 'research' %}科研{% else %}工程{% endif -%}
+          {%- else -%}
+            {{- category.name | capitalize -}}
+          {%- endif %}
+        </h2>
+        {% for project in category.items %}
+          {% include project_card.liquid %}
+          {% unless forloop.last %}<hr>{% endunless %}
+        {% endfor %}
+      {% endfor %}
+    </div>
+  </div>
+  <div class="tab-pane" id="competitions" role="tabpanel" aria-labelledby="competitions-tab">
+    {% include competitions_content.liquid %}
+  </div>
+</div>

@@ -1,19 +1,23 @@
 en:
-  - title: home
+  - title: Home
     url: /
-  - title: projects
+  - title: Projects
     url: /projects/
-  - title: publications
+  - title: Publications
     url: /publications/
-  - title: cv
+  - title: Honors
+    url: /honors/
+  - title: CV
     url: /cv/
 
 zh:
-  - title: "主页"
+  - title: 主页
     url: /zh/
-  - title: "项目"
-    url: /projects/
-  - title: "论文"
-    url: /publications/
-  - title: "简历"
-    url: /cv/
+  - title: 项目
+    url: /zh/projects/
+  - title: 论文
+    url: /zh/publications/
+  - title: 荣誉
+    url: /zh/honors/
+  - title: 简历
+    url: /zh/cv/

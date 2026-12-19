@@ -8,7 +8,7 @@ img: assets/img/ema.png
 importance: 4
 category: engineering
 gallery_key: manufacturing-sim
-date_label: "2023.11 - 2025.03"
+date_label: "2024.04 – 2025.06"
 
 details_en: |
   For our undergraduate innovation project at Tongji University,

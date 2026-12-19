@@ -1,100 +1,64 @@
-<header>
-  <!-- Nav Bar -->
-  <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
-    <div class="container">
-      {% assign current_lang = page.lang | default: 'en' %}
-      {% assign nav_items = site.data.navigation[current_lang] %}
-      {% assign home_url = nav_items[0].url %}
-
-      {% unless page.permalink == '/' or page.permalink == '/zh/' %}
-        <a class="navbar-brand title font-weight-lighter" href="{{ home_url | relative_url }}">
-          {% if site.title == 'blank' %}
-            {% if site.first_name %}
-              <span class="font-weight-bold">
-                {{- site.first_name -}}
-              </span>
-            {% endif %}
-            {% if site.middle_name %}
-              {{- site.middle_name -}}
-            {% endif %}
-            {% if site.last_name %}
-              {{- site.last_name -}}
-            {% endif %}
-          {% else %}
-            {{- page.site_title | default: site.title -}}
+{% assign locale = page.lang | default: 'en' %}
+{% assign nav_items = site.data.navigation[locale] %}
+<header class="masthead">
+  <a class="skip-link" href="#content">
+    {%- if locale == 'zh' %}跳到正文{% else %}Skip to content{% endif -%}
+  </a>
+  <nav class="container masthead-inner" aria-label="{% if locale == 'zh' %}主导航{% else %}Main{% endif %}">
+    <a class="wordmark" href="{{ nav_items[0].url | relative_url }}" aria-label="{{ site.title }}">
+      <img src="{{ '/assets/img/monogram.svg' | relative_url }}" alt="" width="45" height="34">
+    </a>
+    <div class="menu-links" id="menu-links">
+      {% for item in nav_items %}
+        <a
+          href="{{ item.url | relative_url }}"
+          {% if item.url == page.permalink %}
+            aria-current="page"
           {% endif %}
+        >
+          {{- item.title -}}
         </a>
-      {% elsif site.enable_navbar_social %}
-        <!-- Social Icons -->
-        <div class="navbar-brand social">{% social_links %}</div>
-      {% endunless %}
-      <!-- Navbar Toggle -->
+      {% endfor %}
+    </div>
+    <div class="menu-tools">
+      {% if page.alternate %}
+        <a class="switch-lang" href="{{ page.alternate | relative_url }}" hreflang="{% if locale == 'zh' %}en{% else %}zh{% endif %}">
+          {% if locale == 'zh' %}EN{% else %}中文{% endif %}
+        </a>
+      {% endif %}
+      {% if site.search_enabled %}
+        <button
+          id="search-toggle"
+          class="icon-ctrl"
+          aria-label="{% if locale == 'zh' %}搜索{% else %}Search{% endif %}"
+          title="Ctrl / ⌘ K"
+          onclick="openSearchModal()"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="7.4"/><path d="m16 16 5 5"/>
+          </svg>
+        </button>
+      {% endif %}
+      {% if site.enable_darkmode %}
+        <button id="light-toggle" class="icon-ctrl" aria-label="{% if locale == 'zh' %}切换深浅色{% else %}Toggle color theme{% endif %}">
+          <svg class="only-light" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.7 14.1A9 9 0 0 1 9.9 3.3a9 9 0 1 0 10.8 10.8Z"/>
+          </svg>
+          <svg class="only-dark" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/>
+          </svg>
+        </button>
+      {% endif %}
       <button
-        class="navbar-toggler collapsed ml-auto"
-        type="button"
-        data-toggle="collapse"
-        data-target="#navbarNav"
-        aria-controls="navbarNav"
+        class="icon-ctrl menu-trigger"
+        aria-controls="menu-links"
         aria-expanded="false"
-        aria-label="Toggle navigation"
+        aria-label="{% if locale == 'zh' %}导航菜单{% else %}Menu{% endif %}"
       >
-        <span class="sr-only">Toggle navigation</span>
-        <span class="icon-bar top-bar"></span>
-        <span class="icon-bar middle-bar"></span>
-        <span class="icon-bar bottom-bar"></span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M2 6h20M2 12h20M2 18h20"/>
+        </svg>
       </button>
-
-      <div class="collapse navbar-collapse text-right" id="navbarNav">
-        <ul class="navbar-nav ml-auto flex-nowrap">
-          <!-- Navigation items from _data/navigation.yml -->
-          {% for item in nav_items %}
-            <li class="nav-item {% if page.permalink == item.url %}active{% endif %}">
-              <a class="nav-link" href="{{ item.url | relative_url }}">
-                {{- item.title }}
-                {% if page.permalink == item.url %}
-                  <span class="sr-only">(current)</span>
-                {% endif %}
-              </a>
-            </li>
-          {% endfor %}
-          {% if site.search_enabled %}
-            <!-- Search -->
-            <li class="nav-item">
-              <button id="search-toggle" title="Search" onclick="openSearchModal()">
-                <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span>
-              </button>
-            </li>
-          {% endif %}
-          {% if site.enable_darkmode %}
-            <!-- Toggle theme mode -->
-            <li class="toggle-container">
-              <button id="light-toggle" title="Change theme">
-                <i class="fa-half-sun-moon" id="light-toggle-system"></i>
-                <i class="fa-solid fa-moon" id="light-toggle-dark"></i>
-                <i class="fa-solid fa-sun" id="light-toggle-light"></i>
-              </button>
-            </li>
-          {% endif %}
-          <!-- Language Toggle (only on About pages) -->
-          {% if page.permalink == '/' or page.permalink == '/zh/' %}
-            <li class="toggle-container">
-              {% if current_lang == 'zh' %}
-                <a class="nav-link lang-switch" href="{{ '/' | relative_url }}" title="Switch to English">EN</a>
-              {% else %}
-                <a class="nav-link lang-switch" href="{{ '/zh/' | relative_url }}" title="切换到中文">中</a>
-              {% endif %}
-            </li>
-          {% endif %}
-        </ul>
-      </div>
     </div>
   </nav>
-  {% if site.enable_progressbar %}
-    <!-- Scrolling Progress Bar -->
-    <progress id="progress" value="0">
-      <div class="progress-container">
-        <span class="progress-bar"></span>
-      </div>
-    </progress>
-  {% endif %}
 </header>

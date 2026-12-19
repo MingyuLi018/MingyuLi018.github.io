@@ -1,0 +1,17 @@
+<div class="research-outputs">
+  {% bibliography --group_by none --template paper_detail %}
+  <section class="patent">
+    <p class="folio-meta">
+      {% if page.lang == 'zh' %}授权实用新型 · 2026{% else %}Utility model · 2026{% endif %}
+    </p>
+    {% if page.lang == 'zh' %}
+      <h2>折叠拐杖椅</h2>
+      <p>李明宇，唯一发明人及专利权人</p>
+      <p>授权公告号 CN 225048723 U · 2026 年 12 月 4 日授权公告</p>
+    {% else %}
+      <h2>Folding Cane Chair</h2>
+      <p>Mingyu Li, sole inventor and patent holder</p>
+      <p>CN 225048723 U · Granted December 4, 2026</p>
+    {% endif %}
+  </section>
+</div>

@@ -1,6 +1,9 @@
 ---
 layout: page
-title: news
+title: News
+portfolio: true
+alternate: /zh/news/
+lang: en
 permalink: /news/
 ---
 

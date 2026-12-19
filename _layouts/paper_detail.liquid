@@ -1,0 +1,28 @@
+<article class="publication-record">
+  <img
+    alt="Panoptic-Grasp hand and wrist assembly"
+    src="{{ entry.preview | prepend: '/assets/img/publication_preview/' | relative_url }}"
+    width="244"
+  >
+  <div class="paper-brief">
+    <p class="folio-meta">IEEE ICARM {{ entry.year }} · pp. {{ entry.pages | replace: '--', '–' }}</p>
+    <h2>
+      <a href="https://doi.org/{{ entry.doi }}">{{ entry.title }}</a>
+    </h2>
+    <p>{% include paper_authors.liquid %}</p>
+    <p>{{ entry.note }}</p>
+    <div class="paper-links">
+      <a href="https://doi.org/{{ entry.doi }}">DOI {{ entry.doi }} ↗</a>
+      <a href="{{ entry.html }}">IEEE Xplore ↗</a>
+      <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF ↓</a>
+    </div>
+    <details>
+      <summary>Abstract</summary>
+      <p>{{ entry.abstract }}</p>
+    </details>
+    <details>
+      <summary>BibTeX</summary>
+      <pre><code>{{ entry.bibtex | hideCustomBibtex | escape }}</code></pre>
+    </details>
+  </div>
+</article>

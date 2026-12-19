@@ -2,27 +2,20 @@
 layout: page
 title: Precision Grasping with 2D Camera and Embedded System
 title_zh: 二维相机与嵌入式系统限定下的机械臂精准抓取
-description_en: "5-DOF robotic arm achieving ≥98% grasp success and ±0.5 mm positioning accuracy under strict constraints: 2D-only vision and an embedded Jetson platform."
-description_zh: "五自由度机械臂在仅有二维平面相机与嵌入式平台的严苛限制下，实现 ≥98% 抓取成功率与 ±0.5 mm 定位精度。"
+description_en: "A five-axis arm uses a single camera to find and stack Tower of Hanoi disks. The system achieved ≥98% grasp success and ±0.5 mm positioning accuracy on this task."
+description_zh: "五自由度机械臂利用单目图像识别汉诺塔圆盘的大小和位置。在该任务中抓取成功率 ≥98%，定位精度为 ±0.5 mm。"
 img: assets/img/car_race_arm.jpg
 importance: 3
 category: engineering
 gallery_key: robotic-arm
-date_label: "2024.12 – 2026.01"
+date_label: "2024.12 – 2026.03"
 
 details_en: |
-  Conducted at the **Intelligent Vehicle Lab**, Tongji University (2024 – 2026). In this project, we designed and built a 5-DOF robotic arm grasping system under two hard constraints: only a 2D planar camera (no depth sensor) and a resource-constrained embedded platform. The goal was to handle randomly placed materials with industrial-grade accuracy and reliability at low cost.
+  At Tongji’s Intelligent Vehicle Lab, I modeled and assembled a five-axis arm for the Tower of Hanoi puzzle. A Jetson board processes the camera image to locate disks and estimate their sizes. The arm uses lead screws and a rack drive for positioning, magnetic sensors for calibration, and a vacuum cup to lift each disk.
 
-  Three innovation layers address the core bottlenecks. First, the end-effector was redesigned from a conventional mechanical gripper to a **multi-layer bellows vacuum suction cup**, eliminating deformation and damage on rubber and elastic materials and lifting grasp success from 85% to **≥98%**. Second, magnetic sensors and a magnetic scale were added to the most active Z-axis (vertical) and X-axis (lateral) joints, forming a closed-loop zero-position calibration that eliminates open-loop drift without adding meaningful compute overhead. Third, a **hybrid 2D-camera + infrared rangefinder** architecture provides the missing depth dimension: the rangefinder confirms a safe 5–10 mm hover height, then a visual closed-loop cycle (capture → compare → correct → recapture) converts pixel offsets to pulse commands for sub-millimetre X/Y fine-positioning.
-
-  The algorithm pipeline was **deployed on a Jetson embedded board**, optimized for millisecond-level real-time response within the NPU's memory and compute budget. The final system achieves **±0.5 mm positioning accuracy**, **≥98% grasp success rate**, and a **15% reduction in cycle time** through improved motion planning — validated across repeated grasping trials under industrial workshop conditions.
-
+  We tested the system more than 100 times. The reported grasp and positioning figures apply to this disk-handling task.
 details_zh: |
-  本项目于同济大学**智能车实验室**开展（2024 – 2026）。在两个硬性约束下设计并搭建五自由度机械臂抓取系统：仅有二维平面相机（无深度信息）以及算力和内存受限的嵌入式平台。目标是以低成本在物料随机摆放的工业场景中实现高精度、高可靠的自动抓取。
-
-  系统从三个层面突破核心瓶颈。执行层将传统机械夹爪替换为**多层波纹真空吸盘**，彻底消除对橡胶、弹性物料的形变与损伤，抓取成功率从 85% 跃升至 **≥98%**。定位层在运动最频繁的 Z 轴（升降）与 X 轴（横移）加装磁敏传感器与磁栅尺，实现低成本闭环零位校准，消除开环累积漂移。控制层采用**二维相机 + 红外测距传感器混合架构**：红外传感器确认 5–10 mm 安全悬停高度，弥补二维相机缺乏深度信息的短板；随后视觉闭环（拍照 → 比对 → 调整 → 再拍照）将像素偏差实时转换为脉冲量，驱动 X/Y 轴微调至亚毫米级重合。
-
-  算法流水线完整**部署于 Jetson 嵌入式板**，经轻量化优化后在有限算力与内存预算内实现毫秒级实时响应。最终系统定位精度达 **±0.5 mm**，抓取成功率 **≥98%**，动作规划优化后综合节拍缩短 **15%**，并通过多次抓取循环的工况测试验证。
+  在同济大学智能车实验室，我参与了汉诺塔机械臂的建模、装配与调试。Jetson 处理相机画面，识别圆盘大小和位置。机械臂采用丝杆和齿条定位，配合磁传感器标定，以真空吸盘抓取圆盘。项目累计测试超过 100 次，抓取与定位指标仅对应这项任务。
 
 contributions_en:
   - "Built and assembled the 5-DOF robotic arm hardware, including end-effector retrofit from mechanical gripper to vacuum suction cup and sensor integration (magnetic encoder + magnetic scale on Z/X axes)"

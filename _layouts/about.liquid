@@ -1,111 +1,119 @@
 ---
 layout: default
 ---
-<div class="post">
-  <header class="about-hero">
-    <div class="about-hero__content">
-      {% if page.hero_eyebrow %}
-        <div class="about-hero__eyebrow">{{ page.hero_eyebrow }}</div>
-      {% endif %}
-      <h1 class="post-title about-hero__title">
-        {% if site.title == 'blank' %}
-          <span class="font-weight-bold">{{ site.first_name }}</span> {{ site.middle_name }}
-          {{ site.last_name }}
-        {% else %}
-          {{ site.title }}
-        {% endif %}
-      </h1>
-      <p class="about-hero__subtitle">{{ page.subtitle }}</p>
-      {% if page.hero_intro %}
-        <p class="about-hero__intro">{{ page.hero_intro }}</p>
-      {% endif %}
-      {% if page.hero_actions %}
-        <div class="about-hero__actions">
-          {% for action in page.hero_actions %}
-            <a
-              class="tech-button{% unless forloop.first %} tech-button--secondary{% endunless %}"
-              href="{{ action.url | relative_url }}"
-              {% if action.url contains '://' %}
-                target="_blank" rel="noopener noreferrer"
-              {% endif %}
-            >
-              {% if action.icon %}<i class="{{ action.icon }}" aria-hidden="true"></i>{% endif %}
-              {{ action.label }}
-            </a>
-          {% endfor %}
-        </div>
-      {% endif %}
-      {% if page.social %}
-        <div class="about-hero__social" aria-label="{% if page.lang == 'zh' %}社交与联系方式{% else %}Social and contact links{% endif %}">
-          <div class="contact-icons">{% social_links %}</div>
-        </div>
-      {% endif %}
+{% assign zh = false %}
+{% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
+<div class="intro">
+  <div class="bio">
+    <p class="discipline">{{ page.discipline }}</p>
+    <h1>
+      {% if zh -%}
+        李明宇 <span lang="en">Mingyu Li</span>
+      {%- else -%}
+        Mingyu Li <span lang="zh">李明宇</span>
+      {%- endif %}
+    </h1>
+    <div class="bio-text">{{ content }}</div>
+    <div class="contact-row">
+      <a class="mail-link" href="mailto:{{ site.data.socials.email | encode_email }}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/>
+        </svg>
+        {% if zh %}联系我{% else %}Email me{% endif %}
+      </a>
+      <a href="https://github.com/{{ site.data.socials.github_username }}"><i class="fa-brands fa-github" aria-hidden="true"></i>GitHub</a>
+      <a href="https://orcid.org/{{ site.data.socials.orcid_id }}"><i class="fa-brands fa-orcid" aria-hidden="true"></i>ORCID</a>
     </div>
-
-    {% if page.profile %}
-      <div class="profile">
-        {% if page.profile.image %}
-          {% assign profile_image_path = page.profile.image | prepend: 'assets/img/' %}
-          {% if page.profile.image_circular %}
-            {% assign profile_image_class = 'img-fluid rounded-circle' %}
-          {% else %}
-            {% assign profile_image_class = 'img-fluid rounded' %}
-          {% endif %}
-          {% capture sizes %}(min-width: {{ site.max_width }}) 260px, (min-width: 768px) 29vw, 64vw{% endcapture %}
-          {%
-            include figure.liquid loading="eager" path=profile_image_path class=profile_image_class sizes=sizes alt=site.title
-            cache_bust=true
-          %}
-        {% endif %}
-        {% if page.profile.more_info %}
-          <div class="more-info">{{ page.profile.more_info }}</div>
-        {% endif %}
-      </div>
-    {% endif %}
-  </header>
-
-  <article>
-    <div class="about-content">{{ content }}</div>
-
-    <!-- News -->
-    {% if page.announcements and page.announcements.enabled %}
-      {% assign current_lang = page.lang | default: 'en' %}
-      <h2>
-        <a href="{{ '/news/' | relative_url }}" style="color: inherit">
-          {%- if current_lang == 'zh' %}动态{% else %}news{% endif -%}
-        </a>
-      </h2>
-      {% include news.liquid limit=true %}
-    {% endif %}
-
-    <!-- Latest posts -->
-    {% if page.latest_posts and page.latest_posts.enabled %}
-      <h2>
-        <a href="{{ '/blog/' | relative_url }}" style="color: inherit">
-          {%- if current_lang == 'zh' %}最新文章{% else %}latest posts{% endif -%}
-        </a>
-      </h2>
-      {% include latest_posts.liquid %}
-    {% endif %}
-
-    <!-- Selected papers -->
-    {% if page.selected_papers %}
-      {% assign current_lang = page.lang | default: 'en' %}
-      {% if current_lang == 'zh' %}
-        {% assign pub_url = '/zh/publications/' %}
-      {% else %}
-        {% assign pub_url = '/publications/' %}
-      {% endif %}
-      <h2>
-        <a href="{{ pub_url | relative_url }}" style="color: inherit">
-          {%- if current_lang == 'zh' %}代表论文{% else %}selected publications{% endif -%}
-        </a>
-      </h2>
-      {% include selected_papers.liquid %}
-    {% endif %}
-
-    {% if site.newsletter and site.newsletter.enabled and site.footer_fixed %}
-      {% include newsletter.liquid center=true %}
-    {% endif %}
-  </article>
+  </div>
+  {% include hand_views.liquid %}
 </div>
+
+<section class="folio-section" aria-labelledby="selected">
+  <div class="section-heading">
+    <h2 id="selected">
+      {% if zh %}精选项目{% else %}Selected work{% endif %}
+    </h2>
+    <a class="more-link" href="{{ page.permalink | append: 'projects/' | relative_url }}">
+      {%- if zh %}全部项目{% else %}All projects{% endif %}
+      <span aria-hidden="true">→</span></a
+    >
+  </div>
+  {% include featured_projects.liquid %}
+</section>
+
+<section class="folio-section split" aria-labelledby="recent">
+  <div>
+    <h2 id="recent">
+      {% if zh %}近期动态{% else %}Recent news{% endif %}
+    </h2>
+    <a class="more-link" href="{{ page.permalink | append: 'news/' | relative_url }}">
+      {%- if zh %}全部动态{% else %}All news{% endif %}
+      <span aria-hidden="true">→</span></a
+    >
+  </div>
+  <ul class="updates">
+    {% assign updates = site.news | sort: 'date' | reverse %}
+    {% for item in updates limit: 5 %}
+      <li>
+        <time datetime="{{ item.date | date: '%Y-%m' }}">
+          {%- if zh %}{{ item.date | date: '%Y.%m' }}{% else %}{{ item.date | date: '%b %Y' }}{% endif -%}
+        </time>
+        <div>
+          {% if zh and item.zh %}{{ item.zh | markdownify }}{% else %}{{ item.content }}{% endif %}
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
+
+<section class="folio-section split" aria-labelledby="paper">
+  <div>
+    <h2 id="paper">
+      {% if zh %}代表论文{% else %}Publication{% endif %}
+    </h2>
+    <a class="more-link" href="{{ page.permalink | append: 'publications/' | relative_url }}">
+      {%- if zh %}论文与引用{% else %}Details & citation{% endif %}
+      <span aria-hidden="true">→</span></a
+    >
+  </div>
+  {% bibliography --query @*[selected=true] --template featured_paper --group_by none %}
+</section>
+
+<section class="folio-section split" aria-labelledby="distinctions">
+  <div>
+    <h2 id="distinctions">
+      {% if zh %}荣誉与奖项{% else %}Honors{% endif %}
+    </h2>
+    <a class="more-link" href="{{ page.permalink | append: 'honors/' | relative_url }}">
+      {%- if zh %}完整获奖列表{% else %}All honors{% endif %}
+      <span aria-hidden="true">→</span></a
+    >
+  </div>
+  {% include honor_rows.liquid featured=true %}
+</section>
+
+<section class="folio-section split" aria-labelledby="service">
+  <h2 id="service">
+    {% if zh %}教学与服务{% else %}Mentoring{% endif %}
+  </h2>
+  <div class="mentoring">
+    <img
+      src="{{ '/assets/img/prof_pic.jpg' | relative_url }}"
+      width="72"
+      height="96"
+      alt="{% if zh %}李明宇{% else %}Mingyu Li{% endif %}"
+      loading="lazy"
+    >
+    {% if zh %}
+      <p>
+        我在同济大学 ME 学业成长工作站担任朋辈导师，给新生讲解画法几何，分享工程竞赛经验，也参加一对一答疑。2023
+        年秋天，我连续十周为云南迪庆香格里拉中学的学生提供线上英语辅导。
+      </p>
+    {% else %}
+      <p>
+        As a peer mentor at Tongji, I tutor first-year students in descriptive geometry and share what I’ve learned from engineering competitions. In
+        autumn 2023, I taught English online for ten weeks to students at Shangri-La Senior High School in Yunnan.
+      </p>
+    {% endif %}
+  </div>
+</section>

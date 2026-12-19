@@ -1,3 +1,13 @@
+- key: 5mrp
+  title: "9th Five Minute Research Presentation · National Third Prize"
+  title_zh: "第九届全国大学生 5 分钟科研创新英语演讲大赛 · 全国三等奖"
+  date: "2026.08"
+  description_en: >
+    Our five-person team from Tongji University won [Third Prize in the national competition](/assets/img/5mrp-2026.jpg).
+  description_zh: >
+    同济大学五人团队获[全国三等奖](/assets/img/5mrp-2026.jpg)。
+  gallery_key: 5mrp
+
 # Competition and honors entries (ordered)
 # Each entry references gallery data via gallery_key -> _data/gallery/competitions/<key>.yml
 
@@ -24,13 +34,13 @@
   gallery_key: hec-team
 
 - key: bmhri
-  title: "BMHRI Cup Logistics Technology Creativity Contest - National Third Prize"
-  title_zh: '2025年中国大学生机械工程创新创意大赛"北起院杯"物流技术创意赛 国家三等奖'
-  date: "2025.07 - 2025.08"
+  title: "BMHRI Cup Logistics Technology Creativity Contest · National Third Prize"
+  title_zh: "中国大学生机械工程创新创意大赛 · 物流技术创意赛全国三等奖"
+  date: "2025.05 – 2025.08"
   description_en: >
-    The BMHRI Cup is part of the innovation track of the China College Student Mechanical Engineering Innovation and Creativity Competition, hosted by the Chinese Mechanical Engineering Society and exclusively sponsored by Beijing Materials Handling Research Institute. It has been listed as an A-level national discipline competition since 2019. In 2025, the contest attracted 354 teams and 2,158 students from 77 universities; after regional selection, only 108 works from 46 universities advanced to the national final, where 37 national third prizes were awarded. Our task was to pick six boxes from a specified shelf and place them into target stacking positions, with evaluation based on task completion, mechanism weight, and execution time. The team designed a vision-guided robotic system using dual cameras for box and stacking-position localization, an overall translational pick-and-place mechanism, six underactuated grippers for simultaneous grasping, and a suction-based placement arm. I served as a core team member, responsible for most mechanical structure design and CAD modeling, training and deploying the vision models, and developing the full upper-computer system on Jetson Orin, with STM32 used as the lower-level controller.
+    Our team built a pick-and-place system that uses a single camera and six spring-loaded underactuated grippers to move boxes from a shelf to a stacking station. I worked on the mechanical design and the vision pipeline on a Jetson Orin.
   description_zh: >
-    “北起院杯”由中国机械工程学会主办，物流工程分会与同济大学等高校承办，北起院独家冠名，属中国大学生机械工程创新创意大赛创新赛道赛项，自2019年起连续列入全国普通高校学科竞赛排行榜，为国家A类赛事。2025年度共有77所高校、354支队伍、2158名学生参赛，经区域赛选拔后仅46所高校108件作品晋级全国总决赛，最终产生国家三等奖37项。赛题要求机器人在特定货架上夹取6箱货物并放置到规定码垛位置，综合考察任务完成度、机构重量和完成用时。团队方案在启动时调用两个方向的摄像头确定货物和码垛位置及序号，取物置物机构整体平移，取物端采用6个欠驱动夹爪并通过钢索实现整体升降，到达指定位置后同时夹取；移动至置物区后，由带吸盘执行器的机械臂根据视觉识别结果完成放置。我作为团队核心成员，负责大部分机械结构设计与建模、视觉模型训练与部署，并完成Jetson Orin上位机的全部开发；系统下位机采用STM32。
+    我们的搬运装置通过单目相机定位货物，利用六个弹簧驱动的欠驱动夹爪取货，再送往码垛工位。我参与机械设计和 Jetson Orin 上的视觉系统开发。
   gallery_key: bmhri
 
 - key: hec-am-2026
@@ -43,23 +53,22 @@
     获第十九届“高教杯”全国大学生先进成图技术与产品信息建模创新大赛机械类增材制造赛道国家二等奖。
 
 - key: hec-modeling-team-2026
-  title: "19th Higher Education Cup National College Student Advanced Graphics Technology and Product Information Modeling Innovation Competition - 3D Modeling Main Track National Second Prize & Team National Second Prize"
-  title_zh: '第十九届"高教杯"全国大学生先进成图技术与产品信息建模创新大赛【三维建模主赛道】国家二等奖、团体国家二等奖'
+  title: "19th Higher Education Cup · Individual Second Prize and Team Third Prize"
+  title_zh: "第十九届高教杯 · 先进成图技术个人全国二等奖、机械类团体全国三等奖"
   date: "2026.07"
   description_en: >
-    Awarded a national second prize in the 3D Modeling Main Track and a team national second prize at the 19th Higher Education Cup National College Student Advanced Graphics Technology and Product Information Modeling Innovation Competition.
+    I received [Second Prize in engineering graphics](/assets/img/honors/hec-drawing.jpg). Our mechanical engineering team received [Third Prize](/assets/img/honors/hec-team.jpg).
   description_zh: >
-    获第十九届“高教杯”全国大学生先进成图技术与产品信息建模创新大赛三维建模主赛道国家二等奖及团体国家二等奖。
+    我获机械类先进成图技术赛道全国二等奖，所在团队获机械类团体全国三等奖。
 
 - key: internet-plus
-  title: "China International College Students' Internet+ Innovation and Entrepreneurship Competition (2026)"
-  title_zh: "2026年中国国际大学生互联网+创新创业大赛"
-  date: "2026"
-  badge: "Currently Competing / 正在竞赛中"
+  title: "China International College Students’ Innovation Competition · Tongji Gold"
+  title_zh: "中国国际大学生创新大赛（2026）· 同济大学校内赛金奖"
+  date: "2026.06"
   description_en: >
-    The project is currently under development for the 2026 China International College Students' Innovation and Entrepreneurship Competition. The project direction is an intelligent human-machine collaborative agricultural machinery platform, and a company has already been established around the project. My role focuses on visual and industrial design support for the engineering prototype: I contribute to part of the mechanical structure design and complete the modeling work, including mechanical CAD modeling in Inventor and complex-surface aesthetic modeling in Fusion for components such as the vehicle logo.
+    Our agricultural machinery team received [Gold in the Tongji round](/assets/img/honors/tongji-gold.jpg). I worked on the mechanical layout, exterior design and CAD modeling.
   description_zh: >
-    项目目前处于中国国际大学生创新大赛（2026）备赛与打磨阶段，方向为“智慧有人无人农机”，目前已成立公司。我在团队中主要负责美工与工程外观相关工作，参与部分机械结构设计，并负责全部建模工作，包括使用Inventor进行机械结构建模，以及使用Fusion完成车标等复杂曲面的美学建模。
+    「耘境智驭」获同济大学校内赛金奖。我参与机械结构设计，负责外观设计与建模。
   gallery_key: internet-plus
 
 - key: smartcar
@@ -96,7 +105,7 @@
 - key: innovation-experience
   title: "9th National University Student Innovation Experience Competition - Track 3 (Entrepreneurship Plan) - National First Prize"
   title_zh: "第九届全国大学生创新体验竞赛 赛道三（创业计划）全国一等奖"
-  date: "2026.05"
+  date: "2026.05 – 2026.06"
   description_en: >
     In Track 3 of the 9th National University Student Innovation Experience Competition, our team submitted **SymbioCore**, a concept-level entrepreneurship plan for a full-scenario active human–machine symbiotic service system driven by multimodal intent perception. The submission was intentionally oriented toward **brainstorming and system-level framing** rather than detailed engineering implementation: we focused on articulating the problem landscape, service architecture, and commercial narrative expected in the entrepreneurship track, without building a physical prototype or locking in low-level technical specifications. The concept responds to the gap between today's embodied-intelligence hardware boom and still-limited intent understanding in complex industrial and care settings. SymbioCore proposes a three-layer framework—**perceptual input** (vision, force/tactile sensing, BCI, and rPPG vital-sign cues), **context understanding** (cloud–edge collaborative reasoning with long-horizon planning on the cloud and millisecond-level motion/fatigue assessment on the edge), and **adaptive output** (trajectory planning, safety intervention, compliant force compensation, and affective voice support)—so that collaboration can shift from command-following toward anticipatory "tacit understanding." Two illustrative scenarios anchor the plan: MR-guided human–robot co-disassembly of retired batteries in high-risk manufacturing, and EEG/rPPG-assisted gait rehabilitation with fatigue-aware adjustment. The work also outlines a multi-dimensional intent-synchronization interaction paradigm and a visual–language intuitive guidance stack integrated with mixed reality. The project received a **national first prize** in Track 3.
   description_zh: >

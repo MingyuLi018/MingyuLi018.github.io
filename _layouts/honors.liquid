@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="post honor-archive">
+  <header class="post-header">
+    <h1 class="post-title">{{ page.title }}</h1>
+    <nav class="honor-index">
+      {% for group in site.data.honors %}
+        <a href="#{{ group.key }}">
+          {%- if page.lang == 'zh' %}{{ group.zh }}{% else %}{{ group.en }}{% endif -%}
+        </a>
+      {% endfor %}
+    </nav>
+  </header>
+  {% include honor_rows.liquid %}
+  <a class="more-link" href="{{ page.permalink | replace: '/honors/', '/projects/#competitions' | relative_url }}">
+    {%- if page.lang == 'zh' %}浏览竞赛图集{% else %}Competition galleries{% endif %}
+    <span aria-hidden="true">→</span></a
+  >
+</div>

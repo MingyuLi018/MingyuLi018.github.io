@@ -19,19 +19,19 @@ layout: default
       {{ page.title }}
       {% if page.cv_pdf %}
         {% unless page.cv_pdf_en or page.cv_pdf_zh or page.cv_pdf_portfolio %}
-        <a
-          {% if page.cv_pdf contains '://' %}
-            href="{{ page.cv_pdf }}"
-          {% else %}
-            href="{{ page.cv_pdf | relative_url }}"
-          {% endif %}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="float-right"
-          title="PDF"
-        >
-          <i class="fa-solid fa-file-pdf"></i>
-        </a>
+          <a
+            {% if page.cv_pdf contains '://' %}
+              href="{{ page.cv_pdf }}"
+            {% else %}
+              href="{{ page.cv_pdf | relative_url }}"
+            {% endif %}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="float-right"
+            title="PDF"
+          >
+            <i class="fa-solid fa-file-pdf"></i>
+          </a>
         {% endunless %}
       {% endif %}
     </h1>

@@ -1,0 +1,44 @@
+{% assign zh = false %}
+{% if page.lang == 'zh' %}{% assign zh = true %}{% endif %}
+{% if include.featured %}
+  <ul class="honor-rows">
+{% endif %}
+{% for group in site.data.honors %}
+  {% unless include.featured %}
+    <section class="honor-group" id="{{ group.key }}">
+      <h2>
+        {% if zh %}{{ group.zh }}{% else %}{{ group.en }}{% endif %}
+      </h2>
+      <ul class="honor-rows">
+  {% endunless %}
+  {% for item in group.items %}
+    {% if include.featured and item.featured != true %}{% continue %}{% endif %}
+    <li>
+      <span class="honor-year">{{ item.year }}</span>
+      <div>
+        <strong>
+          {%- if zh %}{{ item.result_zh }}{% else %}{{ item.result }}{% endif -%}
+        </strong>
+        <span>
+          {%- if zh %}{{ item.zh }}{% else %}{{ item.en }}{% endif -%}
+        </span>
+      </div>
+      {% if item.certificate %}
+        <a class="proof" href="{{ item.certificate | prepend: '/assets/img/' | relative_url }}" target="_blank" rel="noopener noreferrer">
+          {% if zh %}奖状{% else %}Certificate{% endif %}
+          <span aria-hidden="true">↗</span>
+        </a>
+      {% elsif item.announcement %}
+        <a class="proof" href="{{ item.announcement }}">
+          {%- if zh %}公示{% else %}Results{% endif %}
+          <span aria-hidden="true">↗</span></a
+        >
+      {% endif %}
+    </li>
+  {% endfor %}
+  {% unless include.featured %}
+    </ul>
+    </section>
+  {% endunless %}
+{% endfor %}
+{% if include.featured %}</ul>{% endif %}

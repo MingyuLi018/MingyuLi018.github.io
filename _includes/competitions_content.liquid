@@ -3,22 +3,12 @@
 <!-- Gallery data loaded from _data/gallery/competitions/*.yml -->
 
 <div class="competitions-section">
-  <div class="awards-summary" role="note" aria-label="Competition awards summary">
-    <div class="awards-summary__content">
-      <p>8 National-Level Awards · 8 Provincial-Level Awards</p>
-      {% if page.lang == 'zh' %}
-        <p>八项国家级奖项 · 八项省级奖项</p>
-      {% endif %}
-    </div>
-  </div>
-
-  <p>Below is a collection of competitions and awards. Click on any photo to view in full size.</p>
-  {% if page.lang == 'zh' %}
-    <p>以下是我参与的竞赛和获奖经历。点击照片可查看大图。</p>
-  {% endif %}
-
-  <hr>
-
+  <p>
+    <a class="more-link" href="{{ page.permalink | replace: '/projects/', '/honors/' | relative_url }}">
+      {%- if page.lang == 'zh' %}全部荣誉与奖状{% else %}All honors and certificates{% endif %}
+      <span aria-hidden="true">→</span></a
+    >
+  </p>
   {% assign prev_was_card = false %}
   {% for comp in site.data.competitions %}
     {% if comp.section_title %}

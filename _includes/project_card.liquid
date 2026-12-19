@@ -2,6 +2,16 @@
 <!-- Link directly to a showcase when available, otherwise expand the project in place. -->
 
 {% assign slug = project.title | slugify %}
+{% assign project_title = project.title %}
+{% assign description = project.description_en %}
+{% assign details = project.details_en %}
+{% assign contributions = project.contributions_en %}
+{% if page.lang == 'zh' %}
+  {% assign project_title = project.title_zh | default: project_title %}
+  {% assign description = project.description_zh | default: description %}
+  {% assign details = project.details_zh | default: details %}
+  {% assign contributions = project.contributions_zh | default: contributions %}
+{% endif %}
 
 {% assign gallery = null %}
 {% if project.gallery_key %}
@@ -41,35 +51,41 @@
       <div class="project-cover">
         {%
           include figure.liquid path=project.img class="img-fluid project-header-img" loading="lazy" sizes="(min-width: 768px) 280px, 95vw"
-          alt=project.title
+          alt=project_title
         %}
       </div>
     </div>
     <div class="col-md-8 pl-md-3 pt-3 pt-md-0{% if project.redirect %} position-static{% endif %}">
       <div class="project-badges">
         {% if project.category %}
-          <span class="project-badge"><i class="fa-solid fa-microchip" aria-hidden="true"></i>{{ project.category }}</span>
+          <span class="project-badge"
+            ><i class="fa-solid fa-microchip" aria-hidden="true"></i>
+            {%- if page.lang == 'zh' -%}
+              {%- if project.category == 'research' %}研究{% else %}工程{% endif -%}
+            {%- else -%}
+              {{- project.category -}}
+            {%- endif -%}
+          </span>
         {% endif %}
         {% if video_total > 0 %}
           <span class="project-badge"
-            ><i class="fa-solid fa-play" aria-hidden="true"></i>{{ video_total }} demo{% if video_total > 1 %}s{% endif -%}
+            ><i class="fa-solid fa-play" aria-hidden="true"></i>{{ video_total }}
+            {% if page.lang == 'zh' -%}
+              段视频
+            {%- else -%}
+              demo{% if video_total > 1 %}s{% endif -%}
+            {%- endif %}
           </span>
         {% endif %}
         {% if project.date_label %}
           <span class="project-badge"><i class="fa-regular fa-calendar" aria-hidden="true"></i>{{ project.date_label }}</span>
         {% endif %}
       </div>
-      <h3>{{ project.title }}</h3>
-      {% if page.lang == 'zh' and project.title_zh %}
-        <h3>{{ project.title_zh }}</h3>
-      {% endif %}
-      <div>{{ project.description_en | markdownify }}</div>
-      {% if page.lang == 'zh' and project.description_zh %}
-        <div>{{ project.description_zh | markdownify }}</div>
-      {% endif %}
+      <h3>{{ project_title }}</h3>
+      <div>{{ description | markdownify }}</div>
       {% if project.redirect %}
         <a class="stretched-link" href="{{ project.redirect | escape }}">
-          {{ project.link_label | default: 'View project' | escape }}
+          {% if page.lang == 'zh' %}观看六段仿真镜头{% else %}{{ project.link_label | default: 'View project' | escape }}{% endif %}
           <span class="sr-only"> for {{ project.title | escape }}</span>
           <i class="fa-solid fa-arrow-right ml-1" aria-hidden="true"></i>
         </a>
@@ -90,7 +106,7 @@
               class="btn btn-sm z-depth-0 mr-1 mb-1"
             >
               {% if link.icon %}<i class="{{ link.icon }}"></i>{% endif %}
-              {{ link.label }}
+              {% if page.lang == 'zh' and link.zh %}{{ link.zh }}{% else %}{{ link.label }}{% endif %}
             </a>
           {% endfor %}
         </div>
@@ -101,52 +117,43 @@
   {% unless project.redirect %}
     <details class="expandable-details project-details-and-gallery">
       <summary>
-        <span class="when-collapsed"
-          >Show project details{% if gallery_total > 0 %}, gallery ({{ gallery_total }}){% endif -%}
-          {%- if video_total > 0 %}, videos ({{ video_total }}){% endif %} &#9660;</span
+        <span class="when-collapsed">
+          {%- if page.lang == 'zh' %}项目详情{% else %}Project details{% endif -%}
+          {%- if gallery_total > 0 %}
+            · {% if page.lang == 'zh' %}图集{% else %}Gallery{% endif %} ({{ gallery_total }})
+          {%- endif %}
+          +</span
         >
-        <span class="when-expanded">Collapse &#9650;</span>
+        <span class="when-expanded">
+          {%- if page.lang == 'zh' %}收起{% else %}Close details{% endif %} −</span
+        >
       </summary>
       <div class="mt-3">
-        {% if project.details_en or project.details_zh %}
-          <div class="card-desc">
-            {% if project.details_en %}
-              <strong>About:</strong>
-              <div>{{ project.details_en | markdownify }}</div>
-            {% endif %}
-            {% if page.lang == 'zh' and project.details_zh %}
-              <strong>项目介绍：</strong>
-              <div>{{ project.details_zh | markdownify }}</div>
-            {% endif %}
-          </div>
+        {% if details %}
+          <div class="card-desc">{{ details | markdownify }}</div>
         {% endif %}
-
-        {% if project.contributions_en or project.contributions_zh %}
-          <strong
-            >Key Contributions{% if page.lang == 'zh' %} / 主要贡献{% endif -%}
+        {% if contributions %}
+          <strong>
+            {%- if page.lang == 'zh' %}主要贡献{% else %}Key contributions{% endif -%}
           </strong>
           <ul>
-            {% if project.contributions_en %}
-              {% for c in project.contributions_en %}
-                <li>{{ c | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-              {% endfor %}
-            {% endif %}
-            {% if page.lang == 'zh' and project.contributions_zh %}
-              {% for c in project.contributions_zh %}
-                <li>{{ c | markdownify | remove: '<p>' | remove: '</p>' }}</li>
-              {% endfor %}
-            {% endif %}
+            {% for c in contributions %}
+              <li>{{ c | markdownify | remove: '<p>' | remove: '</p>' }}</li>
+            {% endfor %}
           </ul>
         {% endif %}
-
         {% if project.videos and project.videos.size > 0 %}
           <div class="mt-4 project-videos">
-            <strong
-              >Demo Videos{% if page.lang == 'zh' %} / 演示视频{% endif -%}
+            <strong>
+              {%- if page.lang == 'zh' %}演示视频{% else %}Demonstrations{% endif %}
             </strong>
             <div class="row row-cols-1 row-cols-md-2 g-2 mt-2">
               {% for video in project.videos %}
-                {% assign video_caption = video.caption | split: ' / ' | first %}
+                {% if page.lang == 'zh' -%}
+                  {%- assign video_caption = video.caption | split: ' / ' | last -%}
+                {%- else -%}
+                  {%- assign video_caption = video.caption | split: ' / ' | first -%}
+                {%- endif %}
                 <div class="col mb-3">
                   {%
                     include video.liquid path=video.file class="img-fluid rounded z-depth-1" controls=true preload="metadata" playsinline=true
@@ -160,8 +167,8 @@
 
         {% if gallery and gallery_total > 0 %}
           <div class="mt-4 project-gallery-below-text">
-            <strong
-              >Project Gallery{% if page.lang == 'zh' %} / 项目图集{% endif -%}
+            <strong>
+              {%- if page.lang == 'zh' %}图集{% else %}Gallery{% endif %}
             </strong>
             <div class="mt-2">
               {% if gallery.images and gallery.images.size > 0 %}
@@ -268,12 +275,6 @@
               {% endif %}
             </div>
           </div>
-        {% else %}
-          <p class="mt-3">
-            <em
-              >Photos coming soon.{% if page.lang == 'zh' %} / 照片即将上传{% endif -%}
-            </em>
-          </p>
         {% endif %}
       </div>
     </details>

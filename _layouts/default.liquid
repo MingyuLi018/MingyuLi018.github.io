@@ -21,7 +21,7 @@
     {% include header.liquid %}
 
     <!-- Content -->
-    <div class="container mt-5" role="main">
+    <div class="container site-main{% if page.layout == 'about' %} site-home{% endif %}" role="main" id="content">
       {% if page.toc and page.toc.sidebar %}
         {% if page.toc.sidebar == 'right' %}
           <div class="row">
@@ -51,6 +51,13 @@
     {% include footer.liquid %}
 
     <!-- JavaScripts -->
-    {% include scripts.liquid %}
+    {% if page.layout == 'about' or page.portfolio %}
+      {% if page.images.photoswipe %}
+        <script defer src="{{ '/assets/js/photoswipe-setup.js' | relative_url }}" type="module"></script>
+      {% endif %}
+    {% else %}
+      {% include scripts.liquid %}
+    {% endif %}
+    {% include global_controls.liquid %}
   </body>
 </html>

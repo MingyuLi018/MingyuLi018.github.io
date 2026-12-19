@@ -2,22 +2,22 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: "Li Mingyu 李明宇" # the website title (if blank, full name will be used instead)
+title: "Mingyu Li 李明宇" # the website title (if blank, full name will be used instead)
 first_name: Mingyu
 middle_name:
 last_name: Li
 contact_note: >
   Feel free to reach out via email.
 description: >
-  Undergraduate student at Tongji University, researching mechatronics and computer vision.
+  Mingyu Li studies mechanical engineering at Tongji University and builds robotic hands and embedded vision systems.
 footer_text: >
   Powered by <a href="https://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 keywords: embodied intelligence, embedded systems, computer vision, hardware-software co-design, robotic grasping, dexterous manipulation, tongji university
 lang: en # the language of your site (for example: en, fr, cn, ru, etc.)
-icon: "🤖" # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
+icon: "monogram.svg" # the emoji used as the favicon (alternatively, provide image name in /assets/img/)
 
-url: https://MingyuLi.com # the base hostname & protocol for your site
+url: https://mingyuli.com # the base hostname & protocol for your site
 baseurl:
 last_updated: true # set to true if you want to display last updated in the footer
 impressum_path: # set to path to include impressum link in the footer, use the same path as permalink in a page, helps to conform with EU GDPR
@@ -52,15 +52,15 @@ external_services:
 # Layout
 # -----------------------------------------------------------------------------
 
-navbar_fixed: true
-footer_fixed: true
+navbar_fixed: false
+footer_fixed: false
 search_enabled: true
 socials_in_search: true
 posts_in_search: true
 bib_search: true
 
 # Dimensions
-max_width: 930px
+max_width: 1192px
 
 # -----------------------------------------------------------------------------
 # Open Graph & Schema.org
@@ -171,6 +171,10 @@ kramdown:
 include: ["_pages", "_scripts"]
 exclude:
   - bin/
+  - ignore/
+  - node_modules/
+  - AGENTS.md
+  - CLAUDE.md
   - CONTRIBUTING.md
   - CUSTOMIZE.md
   - Dockerfile
@@ -185,6 +189,20 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/profiles.md
+  - _pages/dropdown.md
+  - _pages/repositories.md
+  - _pages/teaching.md
+  - _pages/books.md
+  - _pages/blog.md
+  - _pages/misc.md
+  - assets/rendercv/
+  - assets/pdf/example_pdf.pdf
+  - ANALYTICS.md
+  - requirements.txt
+  - QUICKSTART.md
+  - SEO.md
+  - TROUBLESHOOTING.md
   - purgecss.config.js
   - README.md
   - readme_preview/
@@ -289,8 +307,8 @@ scholar:
 # Display different badges withs stats for your publications
 # Customize badge behavior in _layouts/bib.liquid
 enable_publication_badges:
-  altmetric: true # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
-  dimensions: true # Dimensions badge (Customization options: https://badge.dimensions.ai/)
+  altmetric: false # Altmetric badge (Customization options: https://badge-docs.altmetric.com/index.html)
+  dimensions: false # Dimensions badge (Customization options: https://badge.dimensions.ai/)
   google_scholar: true # Google Scholar badge (https://scholar.google.com/intl/en/scholar/citations.html)
   inspirehep: true # Inspire HEP badge (https://help.inspirehep.net/knowledge-base/citation-metrics/)
 
@@ -392,7 +410,7 @@ enable_darkmode: true # enables switching between light/dark modes
 enable_navbar_social: false # enables displaying social links in the navbar on the about page
 enable_project_categories: true # enables categorization of projects into multiple categories
 enable_medium_zoom: true # enables image zoom feature (as on medium.com)
-enable_progressbar: true # enables a horizontal progress bar linked to the vertical scroll position
+enable_progressbar: false # enables a horizontal progress bar linked to the vertical scroll position
 enable_video_embedding: false # enables video embedding for bibtex entries. If false, the button opens the video link in a new window.
 
 # -----------------------------------------------------------------------------

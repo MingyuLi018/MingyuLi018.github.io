@@ -1,0 +1,50 @@
+<figure class="hand-study" aria-label="{% if zh %}灵巧手结构视图{% else %}Panoptic-Grasp design views{% endif %}">
+  <div class="drawing">
+    <svg class="construction" viewBox="0 0 600 400" fill="none" stroke="currentColor" aria-hidden="true">
+      <circle cx="300" cy="200" r="167"/>
+      <circle cx="300" cy="200" r="183" stroke-dasharray="2 6"/>
+      <path d="M300 2v396M25 200h550" stroke-dasharray="5 5"/>
+      <path d="M22 37h14m-7-7v14m535-7h14m-7-7v14M22 363h14m-7-7v14m535-7h14m-7-7v14" class="registration"/>
+    </svg>
+    <div class="hand-view" data-caption="{% if zh %}灵巧手 · 掌侧{% else %}Panoptic-Grasp · Palm{% endif %}">
+      {% include figure.liquid path="assets/img/panoptic-palm.png" loading="eager" sizes="(min-width: 1100px) 840px, (min-width: 800px) 72vw, 125vw" alt="Panoptic-Grasp" class="palm-render" %}
+      <svg viewBox="0 0 600 400" class="callouts" aria-hidden="true">
+        <path d="M273 237 388 122h100M258 344l-59-22H42"/>
+        <circle cx="273" cy="237" r="4"/><circle cx="258" cy="344" r="4"/>
+        <text x="396" y="111">{% if zh %}掌侧相机{% else %}Palm camera{% endif %}</text>
+        <text x="42" y="312">{% if zh %}腕部接口{% else %}Wrist mount{% endif %}</text>
+      </svg>
+    </div>
+    <div class="hand-view" data-caption="{% if zh %}灵巧手 · 手背{% else %}Panoptic-Grasp · Dorsal{% endif %}" hidden>
+      <img
+        class="back-render"
+        src="{{ 'assets/img/panoptic-back.png' | relative_url }}"
+        alt="{% if zh %}手背相机与控制板{% else %}Dorsal camera and electronics{% endif %}"
+        loading="lazy"
+      >
+    </div>
+    <div class="hand-view" data-caption="{% if zh %}灵巧手 · 腕部总成{% else %}Panoptic-Grasp · Wrist{% endif %}" hidden>
+      {% include figure.liquid path="assets/img/panoptic-wrist.png" loading="lazy" sizes="(min-width: 800px) 550px, 93vw" alt="Hand and slip-ring wrist" class="wrist-render" %}
+    </div>
+  </div>
+  <figcaption>
+    <span class="view-caption" aria-live="polite" aria-atomic="true">
+      <span class="figure-no">Fig. 01</span>
+      <span class="figure-name">
+        {%- if zh %}灵巧手 · 掌侧{% else %}Panoptic-Grasp · Palm{% endif -%}
+      </span>
+    </span>
+    <span class="view-controls">
+      <button type="button" data-step="-1" aria-label="{% if zh %}上一张结构图{% else %}Previous view{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 12H4m7-7-7 7 7 7"/>
+        </svg>
+      </button>
+      <button type="button" data-step="1" aria-label="{% if zh %}下一张结构图{% else %}Next view{% endif %}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 12h16m-7-7 7 7-7 7"/>
+        </svg>
+      </button>
+    </span>
+  </figcaption>
+</figure>

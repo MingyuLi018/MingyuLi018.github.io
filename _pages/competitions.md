@@ -3,6 +3,7 @@ layout: none
 permalink: /competitions/
 nav: false
 ---
+
 <!DOCTYPE html>
 <html>
 <head>

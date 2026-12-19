@@ -91,11 +91,19 @@ ninja.data = [
           title: '{{ title | escape | emojify | truncatewords: 13 }}',
           description: "{{ item.description | strip_html | strip_newlines | escape | strip }}",
           section: "{{ collection.label | capitalize }}",
-          {%- unless item.inline -%}
+          {%- if collection.label == "projects" -%}
+            {%- assign project_slug = item.title | slugify -%}
+            {%- assign project_path = "/projects/#project--" | append: project_slug -%}
+            handler: () => {
+              window.location.href = "{{ item.redirect | default: project_path | relative_url }}";
+            },
+          {%- elsif item.inline -%}
+            handler: () => { window.location.href = "{{ '/news/' | relative_url }}"; },
+          {%- else -%}
             handler: () => {
               window.location.href = "{{ item.url | relative_url }}";
             },
-          {%- endunless -%}
+          {%- endif -%}
         },
       {%- endfor -%}
     {%- endif -%}

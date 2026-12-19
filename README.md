@@ -130,15 +130,15 @@ MingyuLi018.github.io/
 
 ```yaml
 en:
-  - title: home          # 英文首页
+  - title: home # 英文首页
     url: /
-  - title: publications  # 论文
+  - title: publications # 论文
     url: /publications/
-  - title: projects      # 项目（含竞赛标签页）
+  - title: projects # 项目（含竞赛标签页）
     url: /projects/
-  - title: cv            # 简历
+  - title: cv # 简历
     url: /cv/
-  - title: misc          # 杂记
+  - title: misc # 杂记
     url: /misc/
 
 zh:
@@ -155,6 +155,7 @@ zh:
 ```
 
 **注意**:
+
 - 原来的 `/competitions/` URL 已设置 meta-refresh 重定向到 `/projects/#competitions`
 - 修改导航需要同时更新 `en` 和 `zh` 两个数组
 
@@ -162,12 +163,13 @@ zh:
 
 本站采用混合双语策略：
 
-| 页面 | 双语方式 | 说明 |
-|------|---------|------|
+| 页面         | 双语方式 | 说明                                               |
+| ------------ | -------- | -------------------------------------------------- |
 | 首页 (About) | 独立页面 | 英文版 `/`，中文版 `/zh/`，导航栏有 中/EN 切换按钮 |
-| 其他所有页面 | 同页双语 | 英文内容在上，中文内容在下，共享同一 URL |
+| 其他所有页面 | 同页双语 | 英文内容在上，中文内容在下，共享同一 URL           |
 
 **统一格式**:
+
 - 可折叠控件（`details`/`summary` 等）的**标签文案使用英文**；页面正文可保持中英并列等既有规范。
 - 章节标题: `Section Title / 章节标题`（如 `Certificate / 获奖证书`）
 - 项目/竞赛 front matter 中字段统一用 `_en` 和 `_zh` 后缀区分
@@ -184,7 +186,7 @@ zh:
 ```yaml
 profile:
   align: right
-  image: prof_pic.jpg       # 头像图片（放在 assets/img/ 下）
+  image: prof_pic.jpg # 头像图片（放在 assets/img/ 下）
   image_circular: false
   more_info: >
     <p>School of Mechanical Engineering</p>
@@ -209,6 +211,7 @@ profile:
 文件: `_pages/projects.md`
 
 项目页使用 Bootstrap 标签页切换两个视图：
+
 - **Research / 科研项目** — 显示 `_projects/` 中的项目卡片
 - **Competitions / 科技竞赛** — 显示 `_data/competitions.yml` 中的竞赛卡片
 
@@ -225,6 +228,7 @@ profile:
 文件: `_pages/misc.md`
 
 包含三个板块的占位内容，直接编辑 Markdown 即可：
+
 - Fitness / 健身
 - Life / 生活
 - Tech Notes / 技术笔记
@@ -276,27 +280,27 @@ sections:
 
 ```yaml
 # _data/gallery/projects/dexterous-hand.yml
-dir: assets/img/projects/dexterous-hand    # 图片目录路径
+dir: assets/img/projects/dexterous-hand # 图片目录路径
 images:
   - { file: overview.jpg, w: 1200, h: 800, caption: "System overview / 系统概览" }
   - { file: demo.gif, w: 600, h: 400, caption: "Grasping demo / 抓取演示" }
-  - { file: result.png, w: 800, h: 600 }  # caption 可选，没有则不显示悬停文字
+  - { file: result.png, w: 800, h: 600 } # caption 可选，没有则不显示悬停文字
 ```
 
 **竞赛画廊**（分节 + 预览）:
 
 ```yaml
 # _data/gallery/competitions/hec-am.yml
-dir: assets/img/competitions/higher-education-cup-2025    # 图片目录路径
+dir: assets/img/competitions/higher-education-cup-2025 # 图片目录路径
 
-preview:    # 预览图（收起时显示的 3 张缩略图）
+preview: # 预览图（收起时显示的 3 张缩略图）
   - { file: 1-certificate.jpg, w: 600, h: 855, fit: contain }
   - { file: 2-cad-front.png, w: 435, h: 450 }
   - { file: 3-printed.jpg, w: 1024, h: 531 }
 
-sections:   # 展开后的分组画廊
+sections: # 展开后的分组画廊
   - title: "Certificate / 获奖证书"
-    cols: 3     # 每行列数，默认 3
+    cols: 3 # 每行列数，默认 3
     images:
       - { file: 1-certificate.jpg, caption: "Award Certificate / 获奖证书", w: 600, h: 855, fit: contain }
 
@@ -309,16 +313,16 @@ sections:   # 展开后的分组画廊
 
 **字段说明**:
 
-| 字段 | 必填 | 说明 |
-|------|------|------|
-| `dir` | 是 | 图片文件夹路径（相对于站点根目录） |
-| `file` | 是 | 图片文件名 |
-| `w` | 是 | 图片宽度（像素），供 PhotoSwipe 使用 |
-| `h` | 是 | 图片高度（像素），供 PhotoSwipe 使用 |
-| `caption` | 否 | 图片描述（鼠标悬停时显示），建议用 `English / 中文` 格式 |
-| `cols` | 否 | 分节中每行显示的列数，默认 3 |
-| `fit` | 否 | 缩略图填充方式；默认裁切显示，设为 `contain` 可完整显示证书、海报、文档类图片 |
-| `position` | 否 | 缩略图裁切重心；可用 `top`、`center`、`bottom` 或 `50% 30%` 等 CSS `object-position` 值 |
+| 字段       | 必填 | 说明                                                                                    |
+| ---------- | ---- | --------------------------------------------------------------------------------------- |
+| `dir`      | 是   | 图片文件夹路径（相对于站点根目录）                                                      |
+| `file`     | 是   | 图片文件名                                                                              |
+| `w`        | 是   | 图片宽度（像素），供 PhotoSwipe 使用                                                    |
+| `h`        | 是   | 图片高度（像素），供 PhotoSwipe 使用                                                    |
+| `caption`  | 否   | 图片描述（鼠标悬停时显示），建议用 `English / 中文` 格式                                |
+| `cols`     | 否   | 分节中每行显示的列数，默认 3                                                            |
+| `fit`      | 否   | 缩略图填充方式；默认裁切显示，设为 `contain` 可完整显示证书、海报、文档类图片           |
+| `position` | 否   | 缩略图裁切重心；可用 `top`、`center`、`bottom` 或 `50% 30%` 等 CSS `object-position` 值 |
 
 **缩略图显示规则**:
 
@@ -378,10 +382,10 @@ title: "Project Title in English"
 title_zh: "项目中文标题"
 description_en: "Brief description in English."
 description_zh: "简短中文描述。"
-img: assets/img/项目封面图.jpg          # 卡片左侧的封面图
-importance: 4                           # 排序权重（数值小优先）
-category: research                      # research 或 engineering
-gallery_key: my-project                 # 对应 _data/gallery/projects/ 中的文件名
+img: assets/img/项目封面图.jpg # 卡片左侧的封面图
+importance: 4 # 排序权重（数值小优先）
+category: research # research 或 engineering
+gallery_key: my-project # 对应 _data/gallery/projects/ 中的文件名
 date_label: "2025 – Present"
 
 details_en: |
@@ -404,7 +408,7 @@ contributions_zh:
 
 ```yaml
 dir: assets/img/projects/my-project
-images: []    # 暂无图片时留空数组
+images: [] # 暂无图片时留空数组
 ```
 
 3. **添加图片**（可选）: 将图片放入 `assets/img/projects/my-project/`，更新画廊 YAML
@@ -418,15 +422,15 @@ images: []    # 暂无图片时留空数组
 编辑 `_data/competitions.yml`，在合适的位置添加新条目：
 
 ```yaml
-- key: my-competition              # 唯一标识符
-  title: "Competition Title"       # 英文标题
-  title_zh: "竞赛中文标题"           # 中文标题
-  date: "2025.06"                  # 时间
-  badge: "Currently Competing / 正在竞赛中"  # 可选，状态徽章
-  description_en: "English description."     # 可选
-  description_zh: "中文描述。"               # 可选
-  gallery_key: my-competition      # 可选，对应画廊 YAML 文件名
-  note: "Photos coming soon. / 照片即将上传"  # 可选，没有图片时的提示
+- key: my-competition # 唯一标识符
+  title: "Competition Title" # 英文标题
+  title_zh: "竞赛中文标题" # 中文标题
+  date: "2025.06" # 时间
+  badge: "Currently Competing / 正在竞赛中" # 可选，状态徽章
+  description_en: "English description." # 可选
+  description_zh: "中文描述。" # 可选
+  gallery_key: my-competition # 可选，对应画廊 YAML 文件名
+  note: "Photos coming soon. / 照片即将上传" # 可选，没有图片时的提示
 ```
 
 ### 添加分节标题
@@ -455,19 +459,20 @@ images: []    # 暂无图片时留空数组
 
 ## 常用配置
 
-### _config.yml 关键配置
+### \_config.yml 关键配置
 
-| 配置项 | 说明 | 当前值 |
-|--------|------|--------|
-| `title` | 网站标题 | `"Li Mingyu 李明宇"` |
-| `url` | 站点 URL | `https://MingyuLi.com` |
-| `baseurl` | 子路径（留空） | `""` |
-| `enable_darkmode` | 深色模式开关 | `false`（强制白底） |
-| `lang` | 站点语言 | `en` |
+| 配置项            | 说明           | 当前值                 |
+| ----------------- | -------------- | ---------------------- |
+| `title`           | 网站标题       | `"Li Mingyu 李明宇"`   |
+| `url`             | 站点 URL       | `https://MingyuLi.com` |
+| `baseurl`         | 子路径（留空） | `""`                   |
+| `enable_darkmode` | 深色模式开关   | `false`（强制白底）    |
+| `lang`            | 站点语言       | `en`                   |
 
 ### 修改深色/浅色模式
 
 在 `_config.yml` 中找到 `enable_darkmode`：
+
 - `true` — 启用深色模式切换按钮
 - `false` — 强制使用白底浅色主题
 
@@ -507,6 +512,7 @@ Windows 系统中 `nul` 是保留设备名。项目 `.gitignore` 中已添加 `n
 ### 图片不显示
 
 检查以下几点：
+
 1. 图片文件是否已放入正确的 `assets/img/` 子目录
 2. Gallery YAML 中的 `dir` 路径是否与实际目录匹配
 3. Gallery YAML 中的 `file` 文件名是否与实际文件名完全一致（区分大小写）
@@ -522,16 +528,16 @@ CSS 已包含触屏设备回退方案：`@media (hover: none)` 下图片描述�
 
 ## 技术栈参考
 
-| 技术 | 版本/说明 |
-|------|---------|
-| Jekyll | 静态站点生成器 |
-| Bootstrap 4 + MDB v4.20.0 | UI 框架（注意: 使用 `data-toggle` 而非 `data-bs-toggle`）|
-| PhotoSwipe v5.4.4 | 图片灯箱查看器 |
-| kramdown | Markdown 渲染器 |
-| jekyll-scholar | BibTeX 论文管理 |
-| Prettier + @shopify/prettier-plugin-liquid | 代码格式化 |
-| Docker | 本地开发环境 |
-| GitHub Pages + GitHub Actions | 自动部署 |
+| 技术                                       | 版本/说明                                                 |
+| ------------------------------------------ | --------------------------------------------------------- |
+| Jekyll                                     | 静态站点生成器                                            |
+| Bootstrap 4 + MDB v4.20.0                  | UI 框架（注意: 使用 `data-toggle` 而非 `data-bs-toggle`） |
+| PhotoSwipe v5.4.4                          | 图片灯箱查看器                                            |
+| kramdown                                   | Markdown 渲染器                                           |
+| jekyll-scholar                             | BibTeX 论文管理                                           |
+| Prettier + @shopify/prettier-plugin-liquid | 代码格式化                                                |
+| Docker                                     | 本地开发环境                                              |
+| GitHub Pages + GitHub Actions              | 自动部署                                                  |
 
 ---
 

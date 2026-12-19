@@ -1,207 +1,28 @@
 cv:
-  name: "Li Mingyu"
-  label: "Undergraduate Student"
+  name: Mingyu Li
+  location: Shanghai, China
   email: 2352659@tongji.edu.cn
-  location: "Shanghai, China"
-  image: ""
-  summary: "Junior undergraduate at Tongji University, School of Mechanical Engineering. GPA 4.28/5.0 (87.78/100), CET-6 510. Member of the Vision4Robotics (V4R) Lab under the supervision of Prof. Changhong Fu. Research interests include embodied intelligence, embedded systems, computer vision, hardware-software co-design, and low-cost dexterous intelligent grasping systems. Seeking master's and direct Ph.D. opportunities."
-
+  website: https://mingyuli.com
   social_networks:
     - network: GitHub
       username: MingyuLi018
-
-  address:
-    city: Shanghai
-    region: Shanghai
-    countryCode: CN
-
   sections:
-    Academic Interests:
-      - name: "Research Keywords"
-        icon: fa-solid fa-magnifying-glass
-        keywords:
-          - "Embodied Intelligence"
-          - "Embedded Systems"
-          - "Computer Vision"
-          - "Hardware-Software Co-Design"
-          - "Robotic Grasping"
-
-      - name: "Long-Term Goal"
-        icon: fa-solid fa-bullseye
-        keywords:
-          - "Low-cost dexterous intelligent grasping systems"
-
-      - name: "Application Interests"
-        icon: fa-solid fa-graduation-cap
-        keywords:
-          - "Master's Programs"
-          - "Direct Ph.D. Programs"
-
     Education:
-      - institution: "Tongji University"
-        location: "Shanghai, China"
-        url: https://en.tongji.edu.cn/
-        area: "Mechanical Engineering"
-        studyType: "B.Eng."
-        start_date: 2023
-        end_date: 2027
-        score: "GPA: 4.28/5.0 (87.78/100)"
-        highlights:
-          - "School of Mechanical Engineering"
-          - "**Core Courses:** Robotics, Machine Vision, Automatic Control Theory, Mechanical Design, Microcontroller Systems"
-          - "CET-6: 510"
-
-    Publications:
-      - title: "Hardware-Software Co-Design of a Dual-Vision, Infinite-Roll Hand for Edge-Native Grasping"
-        authors:
-          - "Mingyu Li"
-          - "Zhixian Gao"
-          - "Zhangchi Guo"
-        publisher: "IEEE/ASME ICARM 2026, Paris, France (Accepted)"
-        releaseDate: 2026
-        summary: "First-author and corresponding-author paper from Tongji University on edge-native language-guided grasping with a dual-vision infinite-roll dexterous hand."
-
-      - title: "Folding Cane Chair — Utility Model Patent Application"
-        authors:
-          - "Mingyu Li"
-        publisher: "China National Intellectual Property Administration"
-        releaseDate: 2025
-        summary: "Utility model patent application accepted by CNIPA. Application No. 202521174680.9; filing date: June 9, 2025; applicant and inventor: Mingyu Li."
-
-    Volunteer:
-      - company: "Sanguo Youth Development Center — China's Rural Online English Education Service"
-        position: "Online English Teaching & Companionship Volunteer"
-        location: "Shangri-La Senior High School, Diqing, Yunnan (remote)"
-        start_date: "2023-10"
-        end_date: "2023-12"
-        highlights:
-          - "Provided **weekly online English lessons and companionship** (1 hr/week × 10 weeks) for **left-behind children** in rural **Yunnan–Guizhou** mountainous areas."
-          - "Served students at **Shangri-La Senior High School**, Diqing Tibetan Autonomous Prefecture, through Sanguo's remote volunteer education program."
-          - "Adapted teaching to rural learners' backgrounds; developed **patience, empathy, and cross-distance communication** beyond technical coursework."
-
-    Research Experience:
-      - company: "Tongji University, Vision4Robotics (V4R) Lab"
-        position: "Project Lead — Panoptic-Grasp: Dual-Vision, Infinite-Roll Dexterous Hand for Edge-Native Zero-Shot Grasping"
-        location: "Shanghai, China"
-        start_date: "2025-09"
-        end_date: ""
-        highlights:
-          - "Supervised by Assoc. Prof. Changhong Fu"
-          - "**Mechanical:** Designed a 6-DOF dexterous hand with a **direct-drive slip-ring wrist** enabling infinite continuous roll; full mechanical design in Autodesk Inventor with custom 12 V power distribution"
-          - "**Perception:** Built a **dorsal–ventral dual-camera relay** for complementary front/rear perception; deployed **reparameterized YOLO-World** on **RK3588 NPU** for real-time language-guided zero-shot grasping (offline text-encoder reparameterization removes online inference overhead)"
-          - "**System:** Integrated full perception-to-actuation loop on **ROS 2 (Python & C++)**; validated on a physical platform, closing the Sim-to-Real gap"
-          - "**Outcome:** First-author & corresponding-author paper **accepted** by **IEEE/ASME ICARM 2026**"
-
-      - company: "Tongji University"
-        position: "Team Member — Precise Grasping of Manipulator Under 2D-Camera and Embedded-System Constraints"
-        location: "Shanghai, China"
-        start_date: "2024-12"
-        end_date: "2026-03"
-        highlights:
-          - "Optimized the manipulator grasping pipeline under **2D planar camera** and **low-computing-power embedded system** constraints"
-          - "Conducted mechanical design of the manipulator and deployed visual / grasping algorithms on the embedded platform"
-          - "Project served as a precursor to the *Panoptic-Grasp* edge-deployment work in the V4R Lab"
-
-      - company: "Tongji University"
-        position: "Team Member — Manual Work Simulation & Optimization in an Intelligent Manufacturing System (ema Work Designer)"
-        location: "Shanghai, China"
-        start_date: "2024-04"
-        end_date: "2025-06"
-        highlights:
-          - "Built a **digital-twin gearbox assembly line** in *ema Work Designer*"
-          - "Conducted quantitative **ergonomic analysis** and proposed workstation reconfigurations to improve workers' working environment"
-          - "Completed gearbox modeling and contributed to the digital-twin workflow toolchain"
-
-    Technical Skills:
-      - name: "Programming"
-        icon: fa-solid fa-code
-        keywords:
-          - "Python (PyTorch, OpenCV, NumPy)"
-          - "C/C++"
-          - "MATLAB"
-
-      - name: "Robotics & Embedded"
-        icon: fa-solid fa-microchip
-        keywords:
-          - "ROS 2 (Python & C++)"
-          - "Embedded Linux (Ubuntu) on RK3588 NPU"
-          - "STM32"
-          - "OpenMV"
-          - "Hardware-Software Integration"
-
-      - name: "Modeling & Simulation"
-        icon: fa-solid fa-cube
-        keywords:
-          - "Autodesk Inventor (Proficient)"
-          - "SolidWorks"
-          - "Fusion 360"
-          - "Revit"
-          - "Simulink & Simscape"
-
-      - name: "AI / Vision Stack"
-        icon: fa-solid fa-eye
-        keywords:
-          - "YOLO-World"
-          - "CLIP-style Models"
-          - "Zero-shot Detection"
-          - "Model Reparameterization"
-          - "INT8 Quantization for Edge Inference"
-
-      - name: "Tools"
-        icon: fa-solid fa-screwdriver-wrench
-        keywords:
-          - "Git"
-          - "Docker"
-          - "LaTeX"
-          - "Linux"
-
-    Selected Awards:
-      - title: "First-Class Scholarship & Outstanding Student Award"
-        date: 2025
-        awarder: "Tongji University"
-        summary: "Awarded for top academic performance and overall excellence."
-
-      - title: "Higher Education Cup — National First Prize (Additive Manufacturing)"
-        date: 2025
-        awarder: "Ministry of Education / China Graphics Society"
-        summary: "18th National College Student Advanced Graphics Technology and Product Information Modeling Innovation Competition."
-
-      - title: "Higher Education Cup — National Second Prize (Additive Manufacturing)"
-        date: 2026
-        awarder: "Ministry of Education / China Graphics Society"
-        summary: "19th National College Student Advanced Graphics Technology and Product Information Modeling Innovation Competition."
-
-      - title: "Higher Education Cup — 3D Modeling & Team National Second Prizes"
-        date: 2026
-        awarder: "Ministry of Education / China Graphics Society"
-        summary: "19th Higher Education Cup — 3D Modeling Main Track and Team Event."
-
-      - title: "Shanghai Mechanical Engineering Innovation — Municipal First Prize"
-        date: 2025
-        awarder: "Shanghai Municipal Education Commission"
-        summary: "14th Shanghai College Student Mechanical Engineering Innovation Competition."
-
-      - title: "Shanghai Mechanical Design Innovation — Provincial First Prize & National Third Prize"
-        date: 2026
-        awarder: "Shanghai Municipal Education Commission / 12th National Mechanical Design Innovation Competition"
-        summary: "15th Shanghai Mech Innovation Competition; project Smart Shrimp Peeling — vision-guided integrated shrimp pre-processing platform; core member for control, vision, and partial mechanical design."
-
-      - title: "Higher Education Cup — National Second Prize (Team)"
-        date: 2025
-        awarder: "Ministry of Education / China Graphics Society"
-        summary: "18th Higher Education Cup — Team event."
-
-      - title: "BMHRI Cup Mechanical Innovation — National Third Prize"
-        date: 2025
-        awarder: "Chinese Mechanical Engineering Society"
-        summary: "China College Student Mechanical Engineering Innovation and Creativity Competition."
-
-      - title: "National Intelligent Car Race — Regional Second Prize"
-        date: 2025
-        awarder: "Chinese Association of Automation"
-        summary: "20th National University Students Intelligent Car Race — Baidu Smart Transportation Track."
-
-      - title: "China International College Students' Innovation Competition — University Silver Award"
-        date: 2025
-        awarder: "Ministry of Education"
-        summary: "Industry Track, university-level selection."
+      - "**Tongji University** · B.Eng. in Mechanical Design, Manufacture and Automation, September 2023 to June 2027 (expected). GPA 4.33/5.0."
+    Research and engineering:
+      - "**Head-mounted stereo vision** · Undergraduate thesis, September 2026 to present. I built a stereo recording and replay pipeline on an RK3588S and calibrated the camera pair. I am studying how finger occlusion affects local depth estimates."
+      - "**Panoptic-Grasp** · Project lead at Vision4Robotics, September 2025 to June 2026. I designed the dual-camera hand and a slip-ring wrist, built the prototype and ran the experiments. YOLO-World reached 16.3 FPS on an RK3588 NPU. The system completed 30 of 40 physical grasps without task-specific fine-tuning."
+      - "**Modular snake robot** · Vision4Robotics, September 2025 to present. I modeled mechanical components, helped fabricate and assemble the modules, routed wiring and adjusted 3D-printed parts."
+      - "**Tower of Hanoi manipulator** · Intelligent Vehicle Lab, December 2024 to March 2026. I modeled and assembled a five-axis arm, fitted a vacuum cup, integrated magnetic calibration sensors and deployed visual servoing on a Jetson."
+      - "**Assembly simulation** · I modeled a gearbox assembly line in ema Work Designer and compared layouts, cycle times and working postures."
+    Publication and patent:
+      - "**Mingyu Li**, Zhixian Gao and Zhangchi Guo. [Hardware-Software Co-Design of a Dual-Vision, Infinite-Roll Hand for Edge-Native Grasping](https://doi.org/10.1109/ICARM69740.2026.11774682). IEEE ICARM 2026, pp. 583–590. First and corresponding author."
+      - "**Folding Cane Chair** · Sole inventor and patent holder. Chinese utility model CN 225048723 U, granted December 4, 2026."
+    Selected honors:
+      - "**Tongji University** · Undergraduate Academic Star (2026). First-Class Scholarship and Outstanding Student Award in both 2024–2025 and 2025–2026."
+      - "**National competitions** · First Prize in additive manufacturing at the 18th Higher Education Cup (2025) and in entrepreneurship planning at the 9th Innovation Experience Competition (2026). Third Prize in the Five Minute Research Presentation team competition (2026)."
+    Skills:
+      - "**Robotics and vision** · Python, C++, ROS 2, Linux, OpenCV, PyTorch, RKNN, Jetson and STM32."
+      - "**Mechanical design** · Autodesk Inventor, SolidWorks, Fusion 360, MATLAB, Simulink and Simscape."
+    Service:
+      - "**Peer mentor** at Tongji’s ME Academic Development Center for descriptive geometry and engineering competitions. **Volunteer English tutor** for ten weeks at Shangri-La Senior High School in Yunnan (online, 2023)."

@@ -1,0 +1,42 @@
+---
+layout: default
+---
+{% assign cv = site.data.cv.cv %}
+{% assign profile = cv %}
+{% if page.lang == 'zh' %}{% assign profile = site.data.cv_zh %}{% endif %}
+<article class="post resume">
+  <header class="post-header">
+    <div>
+      <p class="discipline">{{ page.title }} · {{ profile.location }}</p>
+      <h1 class="post-title">{{ profile.name }}</h1>
+      <div class="resume-contact">
+        <a href="mailto:{{ cv.email }}">{{ cv.email }}</a>
+        <a href="{{ cv.website }}">mingyuli.com</a>
+        <a href="https://github.com/{{ site.data.socials.github_username }}">github.com/{{ site.data.socials.github_username }}</a>
+      </div>
+    </div>
+    <div class="cv-files">
+      <a href="{{ page.pdf | relative_url }}" download>
+        {%- if page.lang == 'zh' %}下载简历{% else %}Download CV{% endif %} (PDF) ↓</a
+      >
+      <a href="{{ '/assets/pdf/portfolio.pdf' | relative_url }}" target="_blank" rel="noopener">
+        {%- if page.lang == 'zh' %}项目作品集{% else %}Portfolio{% endif %} (PDF) ↗</a
+      >
+    </div>
+  </header>
+  {% for section in profile.sections %}
+    <section class="cv-section">
+      <h2>{{ section[0] }}</h2>
+      <div>
+        {% for line in section[1] -%}
+          {{- line | markdownify -}}
+        {%- endfor %}
+        {% if section[0] == 'Selected honors' or section[0] == '代表荣誉' %}
+          <a class="more-link" href="{{ page.permalink | replace: '/cv/', '/honors/' | relative_url }}">
+            {%- if page.lang == 'zh' %}完整获奖列表{% else %}All honors{% endif %} →</a
+          >
+        {% endif %}
+      </div>
+    </section>
+  {% endfor %}
+</article>

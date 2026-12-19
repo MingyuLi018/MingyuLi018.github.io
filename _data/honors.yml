@@ -1,0 +1,163 @@
+- key: academic
+  en: Academic honors
+  zh: 学业荣誉
+  items:
+    - year: "2026"
+      en: "Tongji University"
+      zh: "同济大学"
+      result: "Undergraduate Academic Star"
+      result_zh: "本科生「学术之星」"
+      featured: true
+    - year: "2024–25, 2025–26"
+      en: "Tongji University"
+      zh: "同济大学"
+      result: "First-Class Undergraduate Scholarship"
+      result_zh: "本科优秀学生一等奖学金"
+      featured: true
+    - year: "2024–25, 2025–26"
+      en: "Tongji University"
+      zh: "同济大学"
+      result: "Outstanding Student Award"
+      result_zh: "校级优秀学生"
+
+- key: national
+  en: National competitions
+  zh: 国家级竞赛
+  items:
+    - year: "2026"
+      en: "15th Challenge Cup · Northeast China industrial revitalization track"
+      zh: "第十五届挑战杯 · 东北振兴产业升级专项赛"
+      result: "Second Prize · Team"
+      result_zh: "全国二等奖 · 团队"
+      announcement: https://mp.weixin.qq.com/s/obJ2hZRp6PIHyYi_PfE-Sw
+    - year: "2026"
+      en: "9th Five Minute Research Presentation (5MRP) · English"
+      zh: "第九届全国大学生 5 分钟科研创新英语演讲大赛"
+      result: "Third Prize · Team"
+      result_zh: "全国三等奖 · 团队"
+      certificate: 5mrp-2026.jpg
+      featured: true
+    - year: "2026"
+      en: "19th Higher Education Cup · Engineering graphics"
+      zh: "第十九届高教杯 · 机械类先进成图技术"
+      result: "Second Prize · Individual"
+      result_zh: "全国二等奖 · 个人"
+      certificate: honors/hec-drawing.jpg
+    - year: "2026"
+      en: "19th Higher Education Cup · Additive manufacturing"
+      zh: "第十九届高教杯 · 机械类增材制造"
+      result: "Second Prize · Pair"
+      result_zh: "全国二等奖 · 双人"
+      certificate: honors/hec-additive.jpg
+    - year: "2026"
+      en: "19th Higher Education Cup · Mechanical engineering"
+      zh: "第十九届高教杯 · 机械类团体"
+      result: "Third Prize · Team"
+      result_zh: "全国三等奖 · 团体"
+      certificate: honors/hec-team.jpg
+    - year: "2026"
+      en: "12th National College Student Mechanical Design Innovation Competition"
+      zh: "第十二届全国大学生机械创新设计大赛 · 全国决赛"
+      result: "Third Prize · Team"
+      result_zh: "全国三等奖 · 团队"
+      certificate: honors/mechanical-design.jpg
+    - year: "2026"
+      en: "9th National Innovation Experience Competition · Entrepreneurship plan"
+      zh: "第九届全国大学生创新体验竞赛 · 创业计划"
+      result: "First Prize · Team"
+      result_zh: "全国一等奖 · 团队"
+      certificate: honors/innovation-national.jpg
+      featured: true
+    - year: "2025"
+      en: "China College Student Mechanical Engineering Innovation Competition · Logistics"
+      zh: "中国大学生机械工程创新创意大赛 · 物流技术创意赛全国总决赛"
+      result: "Third Prize · Team"
+      result_zh: "全国三等奖 · 团队"
+      certificate: competitions/bmhri-cup-2025/national-certificate.jpg
+    - year: "2025"
+      en: "18th Higher Education Cup · Additive manufacturing"
+      zh: "第十八届高教杯 · 机械类增材制造"
+      result: "First Prize · Pair"
+      result_zh: "全国一等奖 · 双人"
+      certificate: competitions/higher-education-cup-2025/1-certificate.jpg
+    - year: "2025"
+      en: "18th Higher Education Cup · Mechanical engineering"
+      zh: "第十八届高教杯 · 机械类团体"
+      result: "Second Prize · Team"
+      result_zh: "全国二等奖 · 团体"
+      certificate: competitions/higher-education-cup-2025/team-certificate.jpg
+
+- key: regional
+  en: Regional competitions
+  zh: 省市及区域竞赛
+  items:
+    - year: "2026"
+      en: "16th Shanghai Graphics Cup · Engineering graphics"
+      zh: "第十六届上图杯 · 先进成图技术竞赛"
+      result: "First Prize · Individual"
+      result_zh: "上海市一等奖 · 个人"
+      certificate: competitions/shanghai-graphics-cup-2026/individual-certificate.jpg
+    - year: "2026"
+      en: "16th Shanghai Graphics Cup · Engineering graphics"
+      zh: "第十六届上图杯 · 先进成图技术竞赛"
+      result: "First Prize · Team"
+      result_zh: "上海市一等奖 · 团体"
+      certificate: competitions/shanghai-graphics-cup-2026/team-certificate.jpg
+    - year: "2026"
+      en: "15th Shanghai College Student Mechanical Engineering Innovation Competition"
+      zh: "第十五届上海市大学生机械工程创新大赛"
+      result: "First Prize · Team"
+      result_zh: "上海市一等奖 · 团队"
+      certificate: competitions/shanghai-mech-innovation-2026/certificate.jpg
+    - year: "2026"
+      en: "9th National Innovation Experience Competition · Shanghai round"
+      zh: "第九届全国大学生创新体验竞赛 · 创业计划上海赛区"
+      result: "First Prize · Team"
+      result_zh: "上海赛区一等奖 · 团队"
+      certificate: honors/innovation-shanghai.jpg
+    - year: "2025"
+      en: "20th National Intelligent Vehicle Competition · Baidu Smart Transportation"
+      zh: "第二十届全国大学生智能汽车竞赛 · 百度智慧交通挑战赛"
+      result: "Regional Second Prize · Team"
+      result_zh: "区域赛二等奖 · 团队"
+    - year: "2025"
+      en: "15th Shanghai Graphics Cup · Mechanical 3D modeling"
+      zh: "第十五届上图杯 · 机械类计算机三维造型"
+      result: "Second Prize · Individual"
+      result_zh: "上海市二等奖 · 个人"
+      certificate: competitions/shanghai-graphics-cup-2025/individual-certificate.jpg
+    - year: "2025"
+      en: "15th Shanghai Graphics Cup · Mechanical 3D modeling"
+      zh: "第十五届上图杯 · 机械类计算机三维造型"
+      result: "Second Prize · Team"
+      result_zh: "上海市二等奖 · 团体"
+      certificate: competitions/shanghai-graphics-cup-2025/team-certificate.jpg
+    - year: "2025"
+      en: "14th Shanghai College Student Mechanical Engineering Innovation Competition"
+      zh: "第十四届上海市大学生机械工程创新大赛"
+      result: "First Prize · Team"
+      result_zh: "上海市一等奖 · 团队"
+      certificate: competitions/shanghai-mech-innovation-2025/certificate.jpg
+
+- key: campus
+  en: University competitions
+  zh: 校级竞赛
+  items:
+    - year: "2026"
+      en: "China International College Students’ Innovation Competition · Tongji round"
+      zh: "中国国际大学生创新大赛（2026）· 同济大学校内赛"
+      result: "Gold · Team"
+      result_zh: "校赛金奖 · 团队"
+      certificate: honors/tongji-gold.jpg
+    - year: "2025"
+      en: "China International College Students’ Innovation Competition · Tongji round"
+      zh: "中国国际大学生创新大赛（2025）· 同济大学校内赛"
+      result: "Silver · Team"
+      result_zh: "校赛银奖 · 团队"
+      certificate: competitions/innovation-comp-2025/certificate.jpg
+    - year: "2023"
+      en: "1st Insight WE Future · AI Startup Experience Competition"
+      zh: "第一届「洞见 WE 来，AI 请回答」初创体验大赛"
+      result: "Second Prize"
+      result_zh: "校级二等奖"
+      certificate: competitions/ai-startup-2023/1-certificate.jpg

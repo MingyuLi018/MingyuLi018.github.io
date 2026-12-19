@@ -1,0 +1,12 @@
+<div class="paper-brief">
+  <p class="folio-meta">IEEE ICARM {{ entry.year }} · pp. {{ entry.pages | replace: '--', '–' }}</p>
+  <h3>
+    <a href="https://doi.org/{{ entry.doi }}">{{ entry.title }}</a>
+  </h3>
+  <p>{% include paper_authors.liquid %}</p>
+  <div class="paper-links">
+    <a href="https://doi.org/{{ entry.doi }}">DOI <span aria-hidden="true">↗</span></a>
+    <a href="{{ entry.html }}">IEEE Xplore <span aria-hidden="true">↗</span></a>
+    <a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">PDF <span aria-hidden="true">↓</span></a>
+  </div>
+</div>

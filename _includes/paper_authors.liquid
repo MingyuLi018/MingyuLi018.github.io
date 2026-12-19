@@ -1,0 +1,9 @@
+{%- for author in entry.author_array -%}
+  {%- unless forloop.first -%}{{ ', ' }}{%- endunless -%}
+  {%- assign full_name = author.first | append: ' ' | append: author.last -%}
+  {%- if author.last == site.last_name and author.first == site.first_name -%}
+    <strong>{{ full_name | escape }}</strong>
+  {%- else -%}
+    {{- full_name | escape -}}
+  {%- endif -%}
+{%- endfor -%}
