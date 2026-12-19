@@ -11,7 +11,7 @@ ninja.data = [{
     },
   },{id: "nav-projects",
           title: "projects",
-          description: "A collection of research projects and competition awards. / 科研项目与竞赛获奖集锦。",
+          description: "Research projects, engineering work and competition awards.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -66,6 +66,11 @@ ninja.data = [{
           description: "",
           section: "Projects",handler: () => {
               window.location.href = "/projects/emaWD/";
+            },},{id: "projects-robotic-videography",
+          title: 'Robotic Videography',
+          description: "",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/robotic-videography/";
             },},{id: "projects-edge-ai-snake-robot-for-cross-domain-operations",
           title: 'Edge-AI Snake Robot for Cross-Domain Operations',
           description: "",
