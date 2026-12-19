@@ -30,13 +30,14 @@
         {% for project in sorted_projects %}
           {% unless project == featured_project %}
             {% assign project_slug = project.title | slugify %}
+            {% assign project_href = '/projects/#project--' | append: project_slug | relative_url %}
             {% if page.lang == 'zh' and project.description_zh %}
               {% assign project_summary = project.description_zh %}
             {% else %}
               {% assign project_summary = project.description_en %}
             {% endif %}
             <div class="carousel-item{% if rotating_index == 0 %} active{% endif %}">
-              <a class="home-project-card" href="{{ '/projects/#project--' | append: project_slug | relative_url }}">
+              <a class="home-project-card" href="{{ project.redirect | default: project_href | escape }}">
                 <div class="home-project-card__media">
                   {%
                     include figure.liquid path=project.img class="home-project-card__image" loading="lazy"

@@ -2,7 +2,7 @@
   <!-- Nav Bar -->
   <nav id="navbar" class="navbar navbar-light navbar-expand-sm {% if site.navbar_fixed %}fixed-top{% else %}sticky-top{% endif %}" role="navigation">
     <div class="container">
-      {% assign current_lang = page.lang | default: "en" %}
+      {% assign current_lang = page.lang | default: 'en' %}
       {% assign nav_items = site.data.navigation[current_lang] %}
       {% assign home_url = nav_items[0].url %}
 
@@ -21,7 +21,7 @@
               {{- site.last_name -}}
             {% endif %}
           {% else %}
-            {{- site.title -}}
+            {{- page.site_title | default: site.title -}}
           {% endif %}
         </a>
       {% elsif site.enable_navbar_social %}
@@ -77,13 +77,13 @@
           {% endif %}
           <!-- Language Toggle (only on About pages) -->
           {% if page.permalink == '/' or page.permalink == '/zh/' %}
-          <li class="toggle-container">
-            {% if current_lang == 'zh' %}
-              <a class="nav-link lang-switch" href="{{ '/' | relative_url }}" title="Switch to English">EN</a>
-            {% else %}
-              <a class="nav-link lang-switch" href="{{ '/zh/' | relative_url }}" title="切换到中文">中</a>
-            {% endif %}
-          </li>
+            <li class="toggle-container">
+              {% if current_lang == 'zh' %}
+                <a class="nav-link lang-switch" href="{{ '/' | relative_url }}" title="Switch to English">EN</a>
+              {% else %}
+                <a class="nav-link lang-switch" href="{{ '/zh/' | relative_url }}" title="切换到中文">中</a>
+              {% endif %}
+            </li>
           {% endif %}
         </ul>
       </div>

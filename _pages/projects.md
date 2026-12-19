@@ -1,8 +1,9 @@
 ---
 layout: page
 title: projects
+site_title: Mingyu Li
 permalink: /projects/
-description: "A collection of research projects and competition awards. / 科研项目与竞赛获奖集锦。"
+description: "Research projects, engineering work and competition awards."
 nav: true
 nav_order: 1
 lang: en

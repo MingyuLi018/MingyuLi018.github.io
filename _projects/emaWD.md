@@ -11,10 +11,9 @@ gallery_key: manufacturing-sim
 date_label: "2023.11 - 2025.03"
 
 details_en: |
-  This was a Tongji University undergraduate innovation training
-  (结题) project: using emaWD to simulate and improve manual work in
-  intelligent manufacturing, with a case study of reducer manual
-  assembly. The approach centers human work—abstracting the process
+  For our undergraduate innovation project at Tongji University,
+  we used emaWD to simulate and improve the manual assembly of a
+  speed reducer. The approach centers human work—abstracting the process
   into simulation, validating design choices before costly physical
   trials, and improving comfort and line efficiency. Work covered
   workstation layout and hardware sizing (e.g. adjustable-height
