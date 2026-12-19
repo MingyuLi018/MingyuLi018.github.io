@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" fill="none">
+  <title>Stereo hand depth, schematic</title>
+  <defs>
+    <radialGradient id="sky" cx=".60" cy=".25" r=".9"><stop stop-color="#254d89"/><stop offset="1" stop-color="#0b1935"/></radialGradient>
+    <linearGradient id="light" x1="0" y1="1" x2=".8" y2="0"><stop stop-color="#4a80ff"/><stop offset="1" stop-color="#baf5ff"/></linearGradient>
+    <pattern id="dot" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#aacfff" opacity=".36"/></pattern>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M0 32 32 0M0 0l32 32M0 16h32M16 0v32" stroke="#c9eaff" stroke-width=".85" opacity=".65"/></pattern>
+    <path id="hand" d="M361 379C309 344 280 309 265 272L219 214Q207 192 226 187Q244 180 257 195L305 239Q315 245 314 226L276 118Q270 94 290 91Q307 88 315 107L353 194Q362 209 361 184L347 65Q346 42 366 42Q384 42 387 63L404 188Q407 205 413 181L427 79Q431 56 450 60Q469 63 466 86L456 203Q457 218 466 207L507 129Q517 110 532 120Q548 128 541 147L502 254Q490 309 450 373L447 412 377 418Z"/>
+    <g id="dots" fill="#e4fdff" stroke="#62bdff" stroke-width="2.6">
+      <circle cx="402" cy="369" r="6"/>
+      <circle cx="312" cy="315" r="5"/><circle cx="288" cy="269" r="5"/><circle cx="258" cy="231" r="5"/><circle cx="226" cy="198" r="5"/>
+      <circle cx="336" cy="237" r="5"/><circle cx="316" cy="175" r="5"/><circle cx="305" cy="142" r="5"/><circle cx="290" cy="103" r="5"/>
+      <circle cx="383" cy="220" r="5"/><circle cx="374" cy="149" r="5"/><circle cx="370" cy="102" r="5"/><circle cx="366" cy="55" r="6"/>
+      <circle cx="432" cy="227" r="5"/><circle cx="439" cy="165" r="5"/><circle cx="444" cy="113" r="5"/><circle cx="450" cy="74" r="5"/>
+      <circle cx="469" cy="249" r="5"/><circle cx="492" cy="202" r="5"/><circle cx="511" cy="166" r="5"/><circle cx="527" cy="132" r="5"/>
+    </g>
+    <g id="lens">
+      <path d="M-28 0 0-40 28 0Z" fill="#3771d3" fill-opacity=".5" stroke="#a2d4ff"/>
+      <circle r="10" fill="#274379" stroke="#c4e8ff" stroke-width="3"/><circle r="3" fill="white"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v500H0z"/><path fill="url(#dot)" d="M0 0h800v500H0z"/>
+  <g opacity=".45" stroke="#86caff"><path d="M130 434 405 55 670 434 130 434l379-294 161 294L254 179 130 434" stroke-dasharray="6 6" stroke-width="1.5"/><path d="M130 434 449 350 670 434 404 55Z" stroke-width="1.3"/></g>
+  <g transform="rotate(12 400 250) translate(10 12)">
+    <use href="#hand" transform="translate(-38 10)" stroke="#699aff" stroke-width="2" opacity=".55" stroke-dasharray="4 5"/>
+    <use href="#hand" fill="#3779e7" opacity=".64"/>
+    <use href="#hand" fill="url(#grid)" stroke="url(#light)" stroke-width="3"/>
+    <path stroke="#bcf3ff" stroke-width="2.1" d="M402 369 312 315 288 269 258 231 226 198M402 369 336 237 316 175 305 142 290 103M402 369 383 220 374 149 370 102 366 55M402 369 432 227 439 165 444 113 450 74M402 369 469 249 492 202 511 166 527 132M312 315 336 237 383 220 432 227 469 249"/>
+    <use href="#dots"/>
+  </g>
+  <use href="#lens" x="130" y="434"/><use href="#lens" x="670" y="434"/>
+  <path stroke="#93c4ff" d="M159 455h482m-482-6v12m482-12v12"/>
+  <path stroke="#b3d5fc" stroke-width="2" d="M58 90V54h36m612 0h36v36M58 410v36h36m612 0h36v-36"/>
+</svg>
