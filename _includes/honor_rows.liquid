@@ -30,7 +30,11 @@
         </a>
       {% elsif item.announcement %}
         <a class="proof" href="{{ item.announcement }}">
-          {%- if zh %}公示{% else %}Results{% endif %}
+          {%- if zh -%}
+            {{- item.announcement_label_zh | default: '公示' | escape -}}
+          {%- else -%}
+            {{- item.announcement_label | default: 'Results' | escape -}}
+          {%- endif %}
           <span aria-hidden="true">↗</span></a
         >
       {% endif %}
